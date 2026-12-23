@@ -1,0 +1,42 @@
+{
+  "name": "report-chart",
+  "widgetName": "ReportChart",
+  "version": "1.0.0",
+  "description": "Charts for any entity: KPI, column, bar, line, area, pie, donut and table, with grouping, date buckets, Top N, data table view and CSV/PNG export.",
+  "copyright": "© 2026 ReportBuilder contributors",
+  "author": "AVG-Dev-M",
+  "license": "Apache-2.0",
+  "packagePath": "reportbuilder",
+  "engines": {
+    "node": ">=18"
+  },
+  "config": {
+    "projectPath": "../../",
+    "mendixHost": "http://localhost:8080",
+    "developmentPort": 3000
+  },
+  "scripts": {
+    "start": "pluggable-widgets-tools start:server",
+    "dev": "pluggable-widgets-tools start:web",
+    "build": "pluggable-widgets-tools build:web",
+    "lint": "pluggable-widgets-tools lint",
+    "lint:fix": "pluggable-widgets-tools lint:fix",
+    "release": "pluggable-widgets-tools release:web"
+  },
+  "devDependencies": {
+    "@mendix/pluggable-widgets-tools": "^10.24.1"
+  },
+  "dependencies": {
+    "classnames": "^2.5.1"
+  },
+  "resolutions": {},
+  "overrides": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AVG-Dev-M/mendix-report-charts.git"
+  },
+  "homepage": "https://github.com/AVG-Dev-M/mendix-report-charts#readme",
+  "bugs": {
+    "url": "https://github.com/AVG-Dev-M/mendix-report-charts/issues"
+  }
+}

@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<widget id="reportbuilder.reportchart.ReportChart" pluginWidget="true" needsEntityContext="false" offlineCapable="true"
+        supportedPlatform="Web"
+        xmlns="http://www.mendix.com/widget/1.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.mendix.com/widget/1.0/ ../node_modules/mendix/custom_widget.xsd">
+    <name>Report Chart</name>
+    <description>Charts for any entity: KPI card, column, stacked column, bar, line, area, pie, donut and table. Groups and aggregates the rows of a data source, or draws a ready-made JSON result.</description>
+    <studioProCategory>Charts</studioProCategory>
+    <studioCategory>Charts</studioCategory>
+    <properties>
+        <propertyGroup caption="General">
+            <propertyGroup caption="Data">
+                <property key="dataMode" type="enumeration" defaultValue="source">
+                    <caption>Data mode</caption>
+                    <description>Data source: the widget groups and aggregates the rows of any entity. JSON: the widget draws a ready-made result (for example from the Report Builder module).</description>
+                    <enumerationValues>
+                        <enumerationValue key="source">Data source</enumerationValue>
+                        <enumerationValue key="json">JSON attribute</enumerationValue>
+                    </enumerationValues>
+                </property>
+                <property key="dataSource" type="datasource" isList="true" required="false">
+                    <caption>Data source</caption>
+                    <description>The rows to chart: a database query, a microflow, a nanoflow or an association. For big tables, use a view entity or microflow that already groups the rows.</description>
+                </property>
+                <property key="groupBy" type="attribute" dataSource="dataSource" required="false">
+                    <caption>Group by</caption>
+                    <description>One bar, slice or point per value of this attribute. Leave empty for a single total (KPI card).</description>
+                    <attributeTypes>
+                        <attributeType name="String"/>
+                        <attributeType name="Enum"/>
+                        <attributeType name="Boolean"/>
+                        <attributeType name="DateTime"/>
+                        <attributeType name="Integer"/>
+                        <attributeType name="Long"/>
+                        <attributeType name="Decimal"/>
+                        <attributeType name="AutoNumber"/>
+                    </attributeTypes>
+                </property>
+                <property key="dateBucket" type="enumeration" defaultValue="month">
+                    <caption>Date bucket</caption>
+                    <description>Used when Group by is a date attribute. Empty periods are shown as 0.</description>
+                    <enumerationValues>
+                        <enumerationValue key="none">No bucket (exact value)</enumerationValue>
+                        <enumerationValue key="day">Day</enumerationValue>
+                        <enumerationValue key="week">Week</enumerationValue>
+                        <enumerationValue key="month">Month</enumerationValue>
+                        <enumerationValue key="quarter">Quarter</enumerationValue>
+                        <enumerationValue key="year">Year</enumerationValue>
+                    </enumerationValues>
+                </property>
+                <property key="seriesBy" type="attribute" dataSource="dataSource" required="false">
+                    <caption>Series (legend)</caption>
+                    <description>Optional second grouping, shown as separate colours (for example status per month).</description>
+                    <attributeTypes>
+                        <attributeType name="String"/>
+                        <attributeType name="Enum"/>
+                        <attributeType name="Boolean"/>
+                        <attributeType name="Integer"/>
+                        <attributeType name="Long"/>
+                    </attributeTypes>
+                </property>
+                <property key="aggregation" type="enumeration" defaultValue="count">
+                    <caption>Measure</caption>
+                    <description>Count counts rows. Sum, Average, Minimum and Maximum use the Value attribute.</description>
+                    <enumerationValues>
+                        <enumerationValue key="count">Count</enumerationValue>
+                        <enumerationValue key="sum">Sum</enumerationValue>
+                        <enumerationValue key="average">Average</enumerationValue>
+                        <enumerationValue key="min">Minimum</enumerationValue>
+                        <enumerationValue key="max">Maximum</enumerationValue>
+                    </enumerationValues>
+                </property>
+                <property key="valueAttribute" type="attribute" dataSource="dataSource" required="false">
+                    <caption>Value</caption>
+                    <description>The number to sum, average, or take the minimum or maximum of.</description>
+                    <attributeTypes>
+                        <attributeType name="Integer"/>
+                        <attributeType name="Long"/>
+                        <attributeType name="Decimal"/>
+                        <attributeType name="AutoNumber"/>
+                    </attributeTypes>
+                </property>
+                <property key="maxRows" type="integer" defaultValue="10000">
+                    <caption>Maximum rows</caption>
+                    <description>The widget loads at most this many rows. A warning shows when there are more.</description>
+                </property>
+                <property key="jsonSource" type="datasource" isList="true" required="false">
+                    <caption>JSON source</caption>
+                    <description>JSON mode: a data source whose first object holds the JSON result.</description>
+                </property>
+                <property key="jsonAttribute" type="attribute" dataSource="jsonSource" required="false">
+                    <caption>JSON attribute</caption>
+                    <description>JSON mode: the attribute holding the result (see the README for the format).</description>
+                    <attributeTypes>
+                        <attributeType name="String"/>
+                    </attributeTypes>
+                </property>
+            </propertyGroup>
+            <propertyGroup caption="Chart">
+                <property key="chartType" type="enumeration" defaultValue="column">
+                    <caption>Chart type</caption>
+                    <description>In JSON mode the chart type in the JSON is used when it is set.</description>
+                    <enumerationValues>
+                        <enumerationValue key="kpi">KPI card</enumerationValue>
+                        <enumerationValue key="column">Column</enumerationValue>
+                        <enumerationValue key="stackedColumn">Stacked column</enumerationValue>
+                        <enumerationValue key="bar">Bar (horizontal)</enumerationValue>
+                        <enumerationValue key="line">Line</enumerationValue>
+                        <enumerationValue key="area">Area</enumerationValue>
+                        <enumerationValue key="pie">Pie</enumerationValue>
+                        <enumerationValue key="donut">Donut</enumerationValue>
+                        <enumerationValue key="table">Table</enumerationValue>
+                    </enumerationValues>
+                </property>
+                <property key="title" type="textTemplate" required="false">
+                    <caption>Title</caption>
+                    <description>Shown above the chart. Leave empty for no title.</description>
+                </property>
+                <property key="measureLabel" type="textTemplate" required="false">
+                    <caption>Measure label</caption>
+                    <description>Name of the value in tooltips, the legend and the table, for example "Tickets". Default: the measure name.</description>
+                </property>
+                <property key="sortMode" type="enumeration" defaultValue="valueDesc">
+                    <caption>Sort</caption>
+                    <description>Date groups are always in date order.</description>
+                    <enumerationValues>
+                        <enumerationValue key="valueDesc">Value, largest first</enumerationValue>
+                        <enumerationValue key="valueAsc">Value, smallest first</enumerationValue>
+                        <enumerationValue key="labelAsc">Label, A to Z</enumerationValue>
+                        <enumerationValue key="labelDesc">Label, Z to A</enumerationValue>
+                    </enumerationValues>
+                </property>
+                <property key="topN" type="integer" defaultValue="0">
+                    <caption>Top N</caption>
+                    <description>Show only the N largest groups. 0 shows all.</description>
+                </property>
+                <property key="showOthers" type="boolean" defaultValue="true">
+                    <caption>Group the rest as "Others"</caption>
+                    <description>With Top N and Count or Sum, adds one "Others" group with the rest.</description>
+                </property>
+                <property key="showValues" type="boolean" defaultValue="false">
+                    <caption>Show values</caption>
+                    <description>Write the value on each bar or point.</description>
+                </property>
+                <property key="showTotal" type="boolean" defaultValue="false">
+                    <caption>Show total</caption>
+                    <description>Show the overall total under the chart.</description>
+                </property>
+                <property key="showLegend" type="boolean" defaultValue="true">
+                    <caption>Show legend</caption>
+                    <description>Shown when there is more than one series, and for pie and donut charts.</description>
+                </property>
+                <property key="height" type="integer" defaultValue="300">
+                    <caption>Height (px)</caption>
+                    <description>Height of column, line and area charts. The width always fills the container.</description>
+                </property>
+                <property key="colors" type="string" required="false">
+                    <caption>Colours</caption>
+                    <description>Optional comma-separated colours, for example "#2563eb,#16a34a". Default: the CSS variables --rbc-c0 to --rbc-c9, or the built-in palette.</description>
+                </property>
+            </propertyGroup>
+            <propertyGroup caption="Toolbar">
+                <property key="showTableToggle" type="boolean" defaultValue="true">
+                    <caption>Data table button</caption>
+                    <description>Lets users switch between the chart and a table of the numbers.</description>
+                </property>
+                <property key="showCsvExport" type="boolean" defaultValue="true">
+                    <caption>CSV export button</caption>
+                    <description>Downloads the numbers as a CSV file.</description>
+                </property>
+                <property key="showPngExport" type="boolean" defaultValue="true">
+                    <caption>PNG export button</caption>
+                    <description>Downloads the chart as an image.</description>
+                </property>
+                <property key="fileName" type="string" defaultValue="chart">
+                    <caption>Export file name</caption>
+                    <description>File name without extension for CSV and PNG downloads.</description>
+                </property>
+            </propertyGroup>
+            <propertyGroup caption="Texts">
+                <property key="emptyText" type="textTemplate" required="false">
+                    <caption>No data text</caption>
+                    <description>Default: "No data to show."</description>
+                </property>
+                <property key="othersText" type="textTemplate" required="false">
+                    <caption>Others text</caption>
+                    <description>Default: "Others".</description>
+                </property>
+                <property key="blankText" type="textTemplate" required="false">
+                    <caption>Empty value text</caption>
+                    <description>Label for rows without a value. Default: "(empty)".</description>
+                </property>
+                <property key="totalText" type="textTemplate" required="false">
+                    <caption>Total text</caption>
+                    <description>Default: "Total".</description>
+                </property>
+            </propertyGroup>
+        </propertyGroup>
+        <propertyGroup caption="Events">
+            <propertyGroup caption="Click">
+                <property key="onClick" type="action" dataSource="dataSource" required="false">
+                    <caption>On click</caption>
+                    <description>Runs when a bar, slice or point is clicked, with one object of the clicked group (Data source mode). Use it to open a list filtered on the group value.</description>
+                </property>
+            </propertyGroup>
+        </propertyGroup>
+    </properties>
+</widget>
